@@ -2,10 +2,10 @@
 
 [![Platform](https://img.shields.io/badge/Hardware-Horizon%20RDK%20X3%20(Bernoulli%202.0)-blue)](#hardware-and-toolchain)
 [![Runtime](https://img.shields.io/badge/Runtime-C%2B%2B17%20%2B%20ION%20Zero--Copy%20%2B%20ARM64%20NEON-green)](#repository-layout)
-[![Paper](https://img.shields.io/badge/Paper-arXiv%20(Coming%20Soon)-orange)](#citation)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25120266.svg)](https://doi.org/10.5281/zenodo.25120266)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-Code and hardware benchmark artifact repository for the paper **"Heterogeneous Transformer Inference on CNN-Only Edge NPUs: Boundary Elimination, Performance Modeling, and Gigabit Cluster Evaluation"** *(arXiv preprint link will be added upon announcement)*.
+Code and hardware benchmark artifact repository for the paper **"Heterogeneous Transformer Inference on CNN-Only Edge NPUs: Boundary Elimination, Performance Modeling, and Gigabit Cluster Evaluation"** ([Preprint on Zenodo](https://doi.org/10.5281/zenodo.25120266)).
 
 We evaluate heterogeneous Transformer execution across two **4 GB Horizon RDK X3** boards (quad-core ARM Cortex-A53 @ 1.5 GHz and dual-core Bernoulli 2.0 BPU @ 1.0 GHz, 5 TOPS INT8, 688 MB ION CMA) linked over Gigabit Ethernet (`eth0`, 888 Mbps TCP, 0.080 ms RTT). Without custom kernel modules or firmware changes, we lower static linear projections (`QKV`, `OutProj`, `FFN`/`SwiGLU`) to `1x1 Conv2d` on the BPU while running `LayerNorm`/`RMSNorm`, `RoPE`, causal `GQA/MHA` attention, and FP32 residual accumulation via fused ARM64 NEON kernels over cached zero-copy ION buffers.
 
@@ -162,11 +162,13 @@ python scripts/phase4/plot_paper_figures.py
 ## Citation
 
 ```bibtex
-@misc{x3bpu2026,
+@misc{yang2026x3bpu,
   title={Heterogeneous Transformer Inference on CNN-Only Edge NPUs: Boundary Elimination, Performance Modeling, and Gigabit Cluster Evaluation},
-  author={x3-bpu Contributors},
+  author={Yang, Yubo},
   year={2026},
-  howpublished={\url{https://github.com/shapeam/x3-bpu}}
+  publisher={Zenodo},
+  doi={10.5281/zenodo.25120266},
+  url={https://doi.org/10.5281/zenodo.25120266}
 }
 ```
 
