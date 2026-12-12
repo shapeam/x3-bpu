@@ -1,0 +1,41 @@
+# Local node credentials / IP configuration (copy from configs/cluster.env.example)
+configs/cluster.env
+
+# Compiled models and raw calibration blobs (keep .gitkeep placeholders)
+*.bin
+*.onnx
+*.npy
+*.hb
+models/onnx/*
+!models/onnx/.gitkeep
+models/bpu_bin/*
+!models/bpu_bin/.gitkeep
+models/configs/*
+!models/configs/.gitkeep
+
+# Raw compiler/device logs (keep benchmark .csv and .json results tracked)
+*.log
+bench/results/*/
+hb_mapper_makertbin.log
+
+# C++ build artifacts
+runtime_cpp/**/build/
+build/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# LaTeX build intermediates & arXiv upload tarball
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fdb_latexmk
+paper/*.fls
+paper/arxiv_submission.tar.gz
+
+# OS metadata
+.DS_Store
+Thumbs.db

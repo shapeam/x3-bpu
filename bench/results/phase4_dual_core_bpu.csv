@@ -1,0 +1,5 @@
+model,mode,iters,wall_ms,per_req_us,speedup
+swiglu_D576_L64,single_core0,200,451.65,2258.25,1.000
+swiglu_D576_L64,dual_core0_1,200,248.243,1241.21,1.81939
+swiglu_D576_L256,single_core0,200,1749.52,8747.61,1.000
+swiglu_D576_L256,dual_core0_1,200,966.447,4832.23,1.81026

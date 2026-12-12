@@ -1,0 +1,13 @@
+model,layer,scheme,cosine,sqnr_db,mae,max_err,logits_cosine,top1_match,top5_match
+bert_tiny,full_2layers,ptq_int8,0.998757,26.043,0.041762,0.480377,0.99946,0.875,1.0
+bert_tiny,full_2layers,smooth_a05,0.998888,26.526,0.039864,0.300558,0.99952,1.0,1.0
+bert_tiny,full_2layers,smooth_a075,0.998912,26.624,0.039566,0.345184,0.999544,1.0,1.0
+bert_tiny,full_2layers,ptq_per_ch_max,0.998709,25.882,0.043021,0.394739,0.999388,0.875,1.0
+smollm2_135m,L0_L64,ptq_int8,0.998479,25.167,0.089472,1.51737,,,
+smollm2_135m,L0_L64,smooth_a05,0.998885,26.516,0.069418,2.670637,,,
+smollm2_135m,L0_L64,smooth_a075,0.998502,25.21,0.065632,3.761966,,,
+smollm2_135m,L0_L64,ptq_per_ch_max,0.997643,23.27,0.112911,1.370464,,,
+smollm2_135m,L15_L64,ptq_int8,1.0,64.474,0.102889,5.417648,,,
+smollm2_135m,L15_L64,smooth_a05,1.0,65.484,0.075246,6.462479,,,
+smollm2_135m,L15_L64,smooth_a075,1.0,66.863,0.065645,3.656082,,,
+smollm2_135m,L15_L64,ptq_per_ch_max,1.0,63.172,0.13123,1.431641,,,
