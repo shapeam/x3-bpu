@@ -26,15 +26,8 @@ build/
 __pycache__/
 *.py[cod]
 
-# LaTeX build intermediates & arXiv upload tarball
-paper/*.aux
-paper/*.bbl
-paper/*.blg
-paper/*.log
-paper/*.out
-paper/*.fdb_latexmk
-paper/*.fls
-paper/arxiv_submission.tar.gz
+# Local paper manuscripts, generated figures, and arXiv build artifacts
+paper/
 
 # OS metadata
 .DS_Store

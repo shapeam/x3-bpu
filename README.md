@@ -2,10 +2,10 @@
 
 [![Platform](https://img.shields.io/badge/Hardware-Horizon%20RDK%20X3%20(Bernoulli%202.0)-blue)](#hardware-and-toolchain)
 [![Runtime](https://img.shields.io/badge/Runtime-C%2B%2B17%20%2B%20ION%20Zero--Copy%20%2B%20ARM64%20NEON-green)](#repository-layout)
-[![Paper](https://img.shields.io/badge/Paper-PDF%20%2B%20LaTeX%20%2B%205%20Figures-orange)](./paper/main.pdf)
+[![Paper](https://img.shields.io/badge/Paper-arXiv%20(Coming%20Soon)-orange)](#citation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-Artifact repository for the paper **"Heterogeneous Transformer Inference on CNN-Only Edge NPUs: Boundary Elimination, Performance Modeling, and Gigabit Cluster Evaluation"** ([paper/main.pdf](./paper/main.pdf), [paper/main.tex](./paper/main.tex), [paper/refs.bib](./paper/refs.bib), [paper/figures/](./paper/figures/)).
+Code and hardware benchmark artifact repository for the paper **"Heterogeneous Transformer Inference on CNN-Only Edge NPUs: Boundary Elimination, Performance Modeling, and Gigabit Cluster Evaluation"** *(arXiv preprint link will be added upon announcement)*.
 
 We evaluate heterogeneous Transformer execution across two **4 GB Horizon RDK X3** boards (quad-core ARM Cortex-A53 @ 1.5 GHz and dual-core Bernoulli 2.0 BPU @ 1.0 GHz, 5 TOPS INT8, 688 MB ION CMA) linked over Gigabit Ethernet (`eth0`, 888 Mbps TCP, 0.080 ms RTT). Without custom kernel modules or firmware changes, we lower static linear projections (`QKV`, `OutProj`, `FFN`/`SwiGLU`) to `1x1 Conv2d` on the BPU while running `LayerNorm`/`RMSNorm`, `RoPE`, causal `GQA/MHA` attention, and FP32 residual accumulation via fused ARM64 NEON kernels over cached zero-copy ION buffers.
 
@@ -55,23 +55,17 @@ x3-bpu/
 │       ├── export_sweep_and_tp.py       # Export multi-scale sweep (D=128..768, L=1..512) & TP-2 shards
 │       ├── compile_phase4_models.sh     # Compile & strip Phase 4 sweep & TP-2 subgraphs
 │       ├── fit_cost_model.py            # Fit 5-parameter NPU model & build crossover table
-│       ├── plot_paper_figures.py        # Generate Figures 1-5 (PDF + 300 DPI PNG)
-│       └── build_arxiv_package.py       # Compile paper/main.pdf and build verified flat arXiv tarball
+│       └── plot_paper_figures.py        # Generate Figures 1-5 (PDF + 300 DPI PNG)
 ├── runtime_cpp/
 │   ├── phase1_bpu_microbench/           # hbDNN C++ zero-copy ION single-subgraph timer
 │   ├── phase3_hetero_runtime/           # C++17 ION pool + ARM64 NEON heterogeneous runner
 │   ├── phase4_hw_probe/                 # LPDDR4 memcpy/transpose, NEON GFLOPS, dual-core BPU probe
 │   └── phase4_cluster/                  # Dual-node Gigabit PP-2 / TP-2 prototype (QuickACK + wire compression)
-├── bench/
-│   ├── phase1/
-│   │   ├── bench_cpu_ort.py             # On-board ONNX Runtime CPU baseline
-│   │   └── run_bpu_probe.sh             # Batch BPU microbenchmark runner
-│   └── results/                         # 18 raw benchmark CSVs and fitted JSON artifacts
-└── paper/
-    ├── main.tex                         # IEEEtran English paper source
-    ├── refs.bib                         # Verified BibTeX references
-    ├── main.pdf                         # Compiled paper PDF
-    └── figures/                         # fig1..fig5 (.pdf and .png)
+└── bench/
+    ├── phase1/
+    │   ├── bench_cpu_ort.py             # On-board ONNX Runtime CPU baseline
+    │   └── run_bpu_probe.sh             # Batch BPU microbenchmark runner
+    └── results/                         # 18 raw benchmark CSVs and fitted JSON artifacts
 ```
 
 ---
@@ -156,12 +150,11 @@ cd ~/x3-bpu && ./runtime_cpp/phase4_cluster/build/dist_cluster_bench --role serv
 cd ~/x3-bpu && ./runtime_cpp/phase4_cluster/build/dist_cluster_bench --role client --peer <NODE2_IP> --port 19000 --threads 4 --csv bench/results/phase4_cluster.csv
 ```
 
-Refit the 5-parameter cost model, regenerate Figures 1–5, and build the verified paper PDF / arXiv tarball on host:
+Refit the 5-parameter cost model and regenerate Figures 1–5 on host:
 
 ```powershell
 python scripts/phase4/fit_cost_model.py
 python scripts/phase4/plot_paper_figures.py
-python scripts/phase4/build_arxiv_package.py
 ```
 
 ---
@@ -173,7 +166,7 @@ python scripts/phase4/build_arxiv_package.py
   title={Heterogeneous Transformer Inference on CNN-Only Edge NPUs: Boundary Elimination, Performance Modeling, and Gigabit Cluster Evaluation},
   author={x3-bpu Contributors},
   year={2026},
-  howpublished={\url{https://github.com/<your-username>/x3-bpu}}
+  howpublished={\url{https://github.com/shapeam/x3-bpu}}
 }
 ```
 
